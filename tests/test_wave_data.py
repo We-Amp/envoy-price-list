@@ -249,6 +249,20 @@ class RepositoryListsTest(unittest.TestCase):
         self.assertEqual(wd.asset("second-hop"), "waves-2026-11d-data-second-hop.tar.gz")
         self.assertEqual(wd.top_files("http3-receive")[1][1], "http3-receive/WHAT-WAS-CHANGED.md")
 
+    def test_the_fourth_release_is_unchanged_by_the_fifth(self):
+        want = {"waves-2026-11d-data-bodies-streams.tar.gz": "51645ff7d74fb89facd5faf4a9f9c3eb976b6e950b092d33987ff07e2f7ec9ec",
+                "waves-2026-11d-data-chunked-copy.tar.gz": "d0f5bc46ba6d9368eff553bd82e2fda11c163c4fb406a8bc9d798c0f1ba8e200",
+                "waves-2026-11d-data-feature-stack.tar.gz": "aaebe94a417621bfa4ac8b5cc799d868bc7420c96991bddd2b709f1c6c5a9a61",
+                "waves-2026-11d-data-http3-receive.tar.gz": "744d5f19d6da95f385ee71ebbcb0446bdb58a849727ab67f163ff51670b577bf",
+                "waves-2026-11d-data-relay-syscalls.tar.gz": "4a9db293966c3e777c8cbe37aff1eaf89a415e2ef54605bf379b4d1bc98588a0",
+                "waves-2026-11d-data-second-hop.tar.gz": "bba5a7dd888eb1a14ff1cb28f55d8fdeac1b3f925406ba362115666d9ebf8028",
+                "waves-2026-11d-data-tests-profile-integration.tar.gz": "54510723c6443f4534e2c34a0e7b841aef97357ad34425c60d6cd2937fa125ec",
+                "waves-2026-11d-data-tracing-tests-profile.tar.gz": "58b254f8bb06c94a58ad07a810e27bd932b7e604da1f416ae290edfb93d93565"}
+        self.assertEqual({k: self.sums.get(k) for k in want}, want)
+        self.assertEqual(wd.asset("config-settings-c1"), "t2-2026-11-data-config-settings-c1.tar.gz")
+        self.assertEqual(wd.top_files("config-settings-rows"), [("docs/wave-data/t2-2026-11/README.md",
+                                                                 "config-settings-rows/README.md")])
+
     def test_tables_in_git_are_the_ones_in_the_archives(self):
         by = {m[3]: m[0] for m in self.manifest}
         root = os.path.join(HERE, "docs", "wave-tables")
@@ -261,7 +275,8 @@ class RepositoryListsTest(unittest.TestCase):
         with open(os.path.join(HERE, "docs", "wave-studies.md")) as f:
             doc = f.read()
         for study, (_, _, ex) in wd.STUDIES.items():
-            self.assertTrue(os.path.isfile(os.path.join(HERE, ex, "README.md")), ex)
+            if ex is not None:  # None: the configs and scripts are not in this repository
+                self.assertTrue(os.path.isfile(os.path.join(HERE, ex, "README.md")), ex)
             self.assertIn("(`%s`)" % study, doc)
 
     def test_the_data_directory_is_ignored_by_git(self):

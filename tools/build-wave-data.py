@@ -148,8 +148,8 @@ def main():
             f.write("| `%s` | `%s` | %s | %.1f MB | %d | %.1f MB | `%s` |\n" % (
                 name, wd.tag_of(study), wd.STUDIES[study][0], os.path.getsize(os.path.join(a.out, name)) / 1e6,
                 len(mine), sum(m[1] for m in mine) / 1e6, h))
-        f.write("\nTogether: %.0f MB to download, %.0f MB unpacked, %d files (`README.md` and `WHAT-WAS-CHANGED.md`\n"
-                "are in every archive: at the top in those of `waves-2026-11`, in the study's directory in the later ones). The same checksums are in `data/wave-data.SHA256SUMS`;\n"
+        f.write("\nTogether: %.0f MB to download, %.0f MB unpacked, %d files (`README.md` is in every archive, `WHAT-WAS-CHANGED.md`\n"
+                "in those of the `waves-*` releases: at the top in those of `waves-2026-11`, in the study's directory in the later ones). The same checksums are in `data/wave-data.SHA256SUMS`;\n"
                 "every file of every archive is in a manifest in `data/` (`wave-data.manifest`, and one per study of the later releases)\n"
                 "with its size and sha256.\n" % (
                     sum(os.path.getsize(os.path.join(a.out, n)) for _, n in sums) / 1e6, sum(m[1] for m in manifest) / 1e6,

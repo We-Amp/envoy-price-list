@@ -1,6 +1,7 @@
 # The wave studies: how to run them again
 
-Waves 1 to 8 of the price list, and the code-layout work of waves 2, 5 and 6: what each study needs to be
+Waves 1 to 8 of the price list, the code-layout work of waves 2, 5 and 6, and the config settings session
+(T2): what each study needs to be
 reproduced, where its configs and scripts are, and the commands that render every table from our
 data. The studies:
 
@@ -25,6 +26,7 @@ data. The studies:
 | Relay syscalls | 7 | an experiment build without two empty kernel calls per relayed message | [`examples/wave7s5`](../examples/wave7s5) | `relay-syscalls` (fourth release) |
 | Chunked copy | 8 | an HTTP/1 chunked body passed as fragments instead of copied | [`examples/wave8w1`](../examples/wave8w1) | `chunked-copy` (fourth release) |
 | HTTP/3 receive path | 8 | two QUIC receive commits (stop guard, buffer reuse); server-side retransmission counts | [`examples/wave8w2`](../examples/wave8w2), [`examples/wave8tail`](../examples/wave8tail) | `http3-receive` (fourth release) |
+| Config settings | T2 | ten configuration settings in one pre-registered session: per-route `disabled: true` for ten filters and for a compressor, added response and request headers, router `dynamic_stats`, route `timeout: 0s` and `stat_prefix`, a `stats_matcher` inclusion list | not in this repository; the configs as run are in the records (`experiment.json`, `envoy-bootstrap-<arm>.json`), see [`docs/wave-data/t2-2026-11/README.md`](wave-data/t2-2026-11/README.md) | `config-settings-c1`, `config-settings-c2`, `config-settings-rows` (fifth release) |
 
 Each example directory has a README with the conditions of its runs (box, CPUs, binaries, shapes,
 rates, rounds, order). This page has what is common and the commands.
@@ -42,9 +44,10 @@ the example directories' `bins.json`.
 
 ## Get the data first
 
-The raw records (about 2.3 GB unpacked) are not in git. They are assets of four releases, one archive
+The raw records (about 3 GB unpacked) are not in git. They are assets of five releases, one archive
 per study: tag `waves-2026-11` (waves 1 to 3 and the code-layout work), tag `waves-2026-11b` (wave 4,
-HTTP/3), tag `waves-2026-11c` (waves 5 and 6) and tag `waves-2026-11d` (waves 7 and 8):
+HTTP/3), tag `waves-2026-11c` (waves 5 and 6), tag `waves-2026-11d` (waves 7 and 8) and tag `t2-2026-11`
+(the config settings session, three archives: its two windows and its rows):
 
 ```
 python3 tools/fetch-wave-data.py                      # every study
@@ -364,6 +367,17 @@ HTTP/3 anchor. `w2-mech`: `recvmmsg` calls per request and the empty share, by a
 unscored for CPU): server-side QUIC retransmissions per 100,000 packets sent, by arm, and in `tail-w8-3` where the
 stop arm's excess falls in the run and row C4 (the buffer-reuse commit alone). `visit1/` holds the first visit,
 which stopped at its signature gate; nothing in it is scored.
+
+### Config settings (T2)
+
+One pre-registered session in two windows: window 1 (`config-settings-c1`) holds runs 1 to 3, window 2
+(`config-settings-c2`) runs 4 and 5, and the rows (`config-settings-rows`) were computed once over both
+windows after the second ended. The session's configs and scripts are not in this repository; the configs as
+run are in each run's `experiment.json` and `envoy-bootstrap-<arm>.json`, and the per-leg metrics the rows are
+computed from in `sealed-metrics.jsonl.gz`. `t2c-rows.txt` and `t2c-rows.json` are the rows as computed; no
+table of this study is rendered by a script here. Its runs' `summary.md` are the blind summaries written during
+the windows (validity and drop counts, no comparison); the check of the next section does not cover them. The runs, arms, rows and what was changed in the records:
+[`docs/wave-data/t2-2026-11/README.md`](wave-data/t2-2026-11/README.md).
 
 ### Per-run summaries
 
