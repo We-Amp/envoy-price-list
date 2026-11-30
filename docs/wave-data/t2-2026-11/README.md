@@ -1,10 +1,12 @@
 # Config settings data (T2): the raw records
 
-The raw records of the pre-registered session that priced ten Envoy configuration settings, one archive,
-an asset of the release of tag `t2-2026-11` of https://github.com/We-Amp/envoy-price-list. The archive is
-`t2-2026-11-data-config-settings.tar.gz`; `SHA256SUMS` beside it holds its sha256 (`sha256sum -c SHA256SUMS`).
-`tools/fetch-wave-data.py` does not know this tag yet: download, check and unpack by hand. This file is at
-the top of the archive's `config-settings/` directory.
+The raw records of the pre-registered session that priced ten Envoy configuration settings, assets of the
+release of tag `t2-2026-11` of https://github.com/We-Amp/envoy-price-list: three archives, one per window of
+the session and one for the rows (`t2-2026-11-data-config-settings-c1.tar.gz`, `-c2.tar.gz`, `-rows.tar.gz`;
+split so that no manifest in git grows past 1 MB). `python3 tools/fetch-wave-data.py --tag t2-2026-11` in that
+repository downloads them, checks each archive and every file against the manifests in git, and unpacks them
+into `data/waves/<archive's study>/`; `SHA256SUMS` beside the archives holds their sha256. This file is in each
+archive's directory.
 
 ## What the session measured
 
@@ -50,11 +52,13 @@ the price list's rule decides which case each row is. The ten settings were chos
 settings (an in-process loop and a restart screen), used only to choose what to measure; the screens' records
 are not in this release.
 
-## The archive
+## The archives
 
-| Path (under `config-settings/`) | Contents |
+In the table, `c*` stands for `config-settings-c1` (window `c1`) and `config-settings-c2` (window `c2`).
+
+| Path | Contents |
 |---|---|
-| `c1/t2c/`, `c2/t2c/` | The runs directory of each window as copied from the bench box at the end of the window |
+| `c*/t2c/` | The runs directory of each window as copied from the bench box at the end of the window |
 | `c*/t2c/run-t2c-runs/t2c-run<k>/` | The five scored runs |
 | `c*/t2c/smoke-t2c-pre/`, `smoke-t2c-runs/`, `a9-t2c-pre/`, `a9/` | The one-round smokes of each run (before the session and at the start of its chain) and the short check runs before the session, with their reports; nothing in them is scored |
 | `c*/t2c/frozen-t2c-pre/`, `frozen-t2c-runs/`, `freeze-*.txt` | The validity references frozen from each run's own smoke, and the hashes of what was frozen |
@@ -63,8 +67,8 @@ are not in this release.
 | `c*/t2c/session/` | The blind summary of each run, as printed during the window |
 | `c*/t2c/chain-*`, `queue-*.log`, `events-*.log`, `ledger-*.jsonl` | The session logs |
 | `c*/t2c/state/`, `cleanproof-*.txt`, `foreign-*.txt` | The box state at the start and end of each chain (processes, containers, listeners, timers, login sessions) |
-| `rows/t2c-rows.json`, `rows/t2c-rows.txt` | The rows as computed once over both windows: per run the kept and dropped rounds, the A/A row, every effect row with its per-round values, the 95% and widened intervals and the Holm-adjusted p, and the instruction-count marks of the acts checks |
-| `rows/t2c-rows.computed` | The time the rows were computed |
+| `config-settings-rows/t2c-rows.json`, `t2c-rows.txt` | The rows as computed once over both windows: per run the kept and dropped rounds, the A/A row, every effect row with its per-round values, the 95% and widened intervals and the Holm-adjusted p, and the instruction-count marks of the acts checks |
+| `config-settings-rows/t2c-rows.computed` | The time the rows were computed |
 
 A run directory has the layout of the first wave release (`docs/wave-data/README.md`): `experiment.json` (the
 config as run), `legs.jsonl` (one record per leg), `sealed-metrics.jsonl.gz` (the per-leg metrics the rows are
@@ -76,7 +80,7 @@ computed from), `results.json`, `summary.md`, `status.json`, `log.txt`, the Envo
 
 The official `envoy-1.40.2-linux-x86_64` release asset (sha256 `1d64506e…f03cc`) in every arm. Nighthawk builds
 pinned by sha256 in `experiment.json` and checked at the start and end of every chain. No binary is in the
-archive.
+archives.
 
 `metadata.harness` in each run's `results.json` reads `0.1.0 (uncommitted)`: the bench box got the harness as
 an archive without a commit file.
@@ -95,7 +99,7 @@ an archive without a commit file.
 
 ## What was changed
 
-95 of the 6,854 files of the archive differ from the files the session wrote. No measured value was changed:
+95 of the 6,853 files of the archives (this file not counted) differ from the files the session wrote. No measured value was changed:
 every change is inside a text string, and in every changed file except the two listings below, the numbers
 outside the replaced strings are the same before and after.
 
@@ -110,7 +114,7 @@ outside the replaced strings are the same before and after.
   keep only the entries of this session; the other entries, those of other studies on the same box, are counted
   and not named: "(and N entries of other studies, not listed)".
 - **The rows files** leave out, beside each row, the screen figure that chose it (10 entries in `t2c-rows.txt`,
-  20 in `t2c-rows.json`), and give the path of the lock file relative to the archive.
+  20 in `t2c-rows.json`), and give the path of the lock file inside the archives.
 
 Hashes recorded in the runs (`config_sha256`, `bootstrap_sha256`, the freeze files) were computed on the text
 as run and may not match a changed file.

@@ -1,8 +1,9 @@
-"""The data of the wave studies (waves 1 to 8 and the code-layout work) as release assets: shared
-pieces of build-wave-data.py and fetch-wave-data.py. Four releases: waves-2026-11 (waves 1 to 3, code
-layout), waves-2026-11b (wave 4, HTTP/3), waves-2026-11c (waves 5 and 6) and waves-2026-11d (waves 7 and 8).
+"""The data of the wave studies (waves 1 to 8 and the code-layout work) and of the config settings
+session (T2) as release assets: shared pieces of build-wave-data.py and fetch-wave-data.py. Five
+releases: waves-2026-11 (waves 1 to 3, code layout), waves-2026-11b (wave 4, HTTP/3), waves-2026-11c
+(waves 5 and 6), waves-2026-11d (waves 7 and 8) and t2-2026-11 (the config settings session).
 
-The raw records of these studies (about 2.3 GB unpacked) are not in git. They are published as one
+The raw records of these studies (about 3 GB unpacked) are not in git. They are published as one
 gzip-compressed tar archive per study on the release of the tag below, in the same form as the
 stats study's data (tools/stats_data.py, whose archive and list helpers are used here). Git keeps
 the manifest (every file of every archive with its size and SHA-256) and the checksums of the
@@ -20,6 +21,7 @@ TAG = "waves-2026-11"           # the first release: waves 1 to 3 and the code-l
 TAG_B = "waves-2026-11b"        # the second release: wave 4 (HTTP/3)
 TAG_C = "waves-2026-11c"        # the third release: waves 5 and 6 (mitigations, arm64 code layout)
 TAG_D = "waves-2026-11d"        # the fourth release: waves 7 and 8 (second hop, feature stack, patch experiments)
+TAG_E = "t2-2026-11"            # the fifth release: the config settings session (T2)
 RELEASE_URL = "https://github.com/We-Amp/envoy-price-list/releases/download/%s/"
 BASE_URL = RELEASE_URL % TAG
 ASSET = TAG + "-data-%s.tar.gz"
@@ -43,13 +45,16 @@ TOP_FILES_OF = {TAG: TOP_FILES,
                 TAG_C: [("docs/wave-data/waves-2026-11c/README.md", "{study}/README.md"),
                         ("docs/wave-data/waves-2026-11c/WHAT-WAS-CHANGED.md", "{study}/WHAT-WAS-CHANGED.md")],
                 TAG_D: [("docs/wave-data/waves-2026-11d/README.md", "{study}/README.md"),
-                        ("docs/wave-data/waves-2026-11d/WHAT-WAS-CHANGED.md", "{study}/WHAT-WAS-CHANGED.md")]}
+                        ("docs/wave-data/waves-2026-11d/WHAT-WAS-CHANGED.md", "{study}/WHAT-WAS-CHANGED.md")],
+                # one README for the release (with what was changed), in each of its studies' directories
+                TAG_E: [("docs/wave-data/t2-2026-11/README.md", "{study}/README.md")]}
 # the machine label of the bench box that most studies ran on
 HOST_LABEL = "bench-x86_64"
 # the studies that ran elsewhere carry their own machine label
 HOST_LABEL_OF = {"mitigations-cloud": "cloud-vm-x86", "arm-vm-layout": "arm-vm", "arm-metal-layout": "arm-metal"}
 
-# study directory -> (wave, what it prices, the example directory of its configs and scripts)
+# study directory -> (wave, what it prices, the example directory of its configs and scripts; None when
+# they are not in this repository)
 STUDIES = {
     "statsd-batching": ("1", "statsd datagram batching and the header-validation ceiling", "examples/wave1-b"),
     "ext-proc-xds": ("1", "ext_proc filter and xDS updates", "examples/wave1c"),
@@ -79,11 +84,18 @@ STUDIES = {
                      "examples/wave8w1"),
     "http3-receive": ("8", "the HTTP/3 receive path: stop guard and buffer reuse, server retransmission counts",
                       "examples/wave8w2"),
+    # the config settings session: one study in three archives (two windows and the rows) so that no
+    # manifest grows past 1 MB; its configs and scripts are not in this repository (None), the configs as
+    # run are in the records
+    "config-settings-c1": ("T2", "ten config settings, window 1: runs 1 to 3", None),
+    "config-settings-c2": ("T2", "ten config settings, window 2: runs 4 and 5", None),
+    "config-settings-rows": ("T2", "ten config settings: the rows, computed once over both windows", None),
 }
 # the release each study's archive belongs to (default: the first one)
 TAG_OF = {"http3": TAG_B, "mitigations": TAG_C, "arm-vm-layout": TAG_C, "arm-metal-layout": TAG_C,
           "mitigations-cloud": TAG_C}
 TAG_OF.update((s, TAG_D) for s, v in STUDIES.items() if v[0] in ("7", "8"))
+TAG_OF.update((s, TAG_E) for s, v in STUDIES.items() if v[0] == "T2")
 
 
 def top_files(study):

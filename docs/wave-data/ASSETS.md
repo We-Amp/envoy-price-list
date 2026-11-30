@@ -1,6 +1,6 @@
 # Wave studies data: the release assets
 
-Assets of the releases of tags `waves-2026-11`, `waves-2026-11b`, `waves-2026-11c`, `waves-2026-11d` (`https://github.com/We-Amp/envoy-price-list/releases/download/<tag>/<asset>`), written by
+Assets of the releases of tags `t2-2026-11`, `waves-2026-11`, `waves-2026-11b`, `waves-2026-11c`, `waves-2026-11d` (`https://github.com/We-Amp/envoy-price-list/releases/download/<tag>/<asset>`), written by
 `tools/build-wave-data.py`. `python3 tools/fetch-wave-data.py` downloads, checks and unpacks them.
 
 | Asset | Release | Wave | Size | Files | Unpacked | sha256 |
@@ -10,6 +10,9 @@ Assets of the releases of tags `waves-2026-11`, `waves-2026-11b`, `waves-2026-11
 | `waves-2026-11d-data-bodies-streams.tar.gz` | `waves-2026-11d` | 7 | 23.4 MB | 1831 | 149.5 MB | `51645ff7d74fb89facd5faf4a9f9c3eb976b6e950b092d33987ff07e2f7ec9ec` |
 | `waves-2026-11d-data-chunked-copy.tar.gz` | `waves-2026-11d` | 8 | 20.5 MB | 2104 | 164.2 MB | `d0f5bc46ba6d9368eff553bd82e2fda11c163c4fb406a8bc9d798c0f1ba8e200` |
 | `waves-2026-11-data-code-layout.tar.gz` | `waves-2026-11` | 2 | 11.0 MB | 1160 | 124.8 MB | `a5e56f6209a59e7bfa106b525bb7c4a9d9c3d04406c264f36a6d98ebcfa893f7` |
+| `t2-2026-11-data-config-settings-c1.tar.gz` | `t2-2026-11` | T2 | 46.1 MB | 4681 | 478.7 MB | `3fc1628a3c01dab331812e37a77e2a993a4af2ebaeaa5a484856b82cbe83068c` |
+| `t2-2026-11-data-config-settings-c2.tar.gz` | `t2-2026-11` | T2 | 20.9 MB | 2171 | 215.3 MB | `14c70cb5633928ddafa61af55cbd82345780cd6b6e7e684ee90075c173f2161c` |
+| `t2-2026-11-data-config-settings-rows.tar.gz` | `t2-2026-11` | T2 | 0.0 MB | 4 | 0.1 MB | `1bd7caa99cd284e8a7c5c9c71645585eb417b64d5ffa6037e93dfa4be4f2aedd` |
 | `waves-2026-11-data-connection-churn.tar.gz` | `waves-2026-11` | 3 | 5.7 MB | 982 | 84.0 MB | `9f6d79dbe6e03fe8563901e53374142c57f7196aa03a744cdfb7c3016758ff79` |
 | `waves-2026-11-data-ext-proc-xds.tar.gz` | `waves-2026-11` | 1 | 8.3 MB | 858 | 80.0 MB | `257b7b4bcf86815324e85c0110e15a0527f81e6d0d0c7887c2b8015be99f0ee5` |
 | `waves-2026-11d-data-feature-stack.tar.gz` | `waves-2026-11d` | 7 | 24.8 MB | 1137 | 113.5 MB | `aaebe94a417621bfa4ac8b5cc799d868bc7420c96991bddd2b709f1c6c5a9a61` |
@@ -25,7 +28,7 @@ Assets of the releases of tags `waves-2026-11`, `waves-2026-11b`, `waves-2026-11
 | `waves-2026-11d-data-tracing-tests-profile.tar.gz` | `waves-2026-11d` | 7 | 14.5 MB | 1422 | 179.7 MB | `58b254f8bb06c94a58ad07a810e27bd932b7e604da1f416ae290edfb93d93565` |
 | `waves-2026-11-data-upstream-protocols.tar.gz` | `waves-2026-11` | 3 | 9.0 MB | 931 | 78.8 MB | `4a585966ddd92d8bae559ab9e32e67d4c13ffee9892a79a72c45e36cb7675e7c` |
 
-Together: 265 MB to download, 2315 MB unpacked, 25767 files (`README.md` and `WHAT-WAS-CHANGED.md`
-are in every archive: at the top in those of `waves-2026-11`, in the study's directory in the later ones). The same checksums are in `data/wave-data.SHA256SUMS`;
+Together: 332 MB to download, 3009 MB unpacked, 32623 files (`README.md` is in every archive, `WHAT-WAS-CHANGED.md`
+in those of the `waves-*` releases: at the top in those of `waves-2026-11`, in the study's directory in the later ones). The same checksums are in `data/wave-data.SHA256SUMS`;
 every file of every archive is in a manifest in `data/` (`wave-data.manifest`, and one per study of the later releases)
 with its size and sha256.

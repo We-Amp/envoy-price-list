@@ -1,0 +1,6 @@
+# every file of the release assets of tags t2-2026-11: sha256, size in bytes, study (the asset
+# <tag>-data-<study>.tar.gz), path inside the asset. Written by tools/build-wave-data.py.
+62c16275d0032293b2abfc3a16e8d39f86e004045be740b8613c8a72bf257a0b  8982  config-settings-rows  config-settings-rows/README.md
+fc9968237a8bb75a8f8251b9f707588f45147b07908196ebc96cab677ba0bf2d  35  config-settings-rows  config-settings-rows/t2c-rows.computed
+875b27d5f25cbbbb763b8019cdfd9780d62cc09d2d9f7cba69285fe6c40bab07  55052  config-settings-rows  config-settings-rows/t2c-rows.json
+4760d63c5668768969b1c2b04f0169a7148bcfa268aa85dc4ea27c24bb8f4fef  3355  config-settings-rows  config-settings-rows/t2c-rows.txt
