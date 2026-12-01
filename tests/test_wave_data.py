@@ -263,6 +263,15 @@ class RepositoryListsTest(unittest.TestCase):
         self.assertEqual(wd.top_files("config-settings-rows"), [("docs/wave-data/t2-2026-11/README.md",
                                                                  "config-settings-rows/README.md")])
 
+    def test_the_fifth_release_is_unchanged_by_the_sixth(self):
+        want = {"t2-2026-11-data-config-settings-c1.tar.gz": "3fc1628a3c01dab331812e37a77e2a993a4af2ebaeaa5a484856b82cbe83068c",
+                "t2-2026-11-data-config-settings-c2.tar.gz": "14c70cb5633928ddafa61af55cbd82345780cd6b6e7e684ee90075c173f2161c",
+                "t2-2026-11-data-config-settings-rows.tar.gz": "1bd7caa99cd284e8a7c5c9c71645585eb417b64d5ffa6037e93dfa4be4f2aedd"}
+        self.assertEqual({k: self.sums.get(k) for k in want}, want)
+        self.assertEqual(wd.asset("worker-balance-rates-d1"), "t15-2026-11-data-worker-balance-rates-d1.tar.gz")
+        self.assertEqual(wd.top_files("worker-balance-rates-rows"), [("docs/wave-data/t15-2026-11/README.md",
+                                                                      "worker-balance-rates-rows/README.md")])
+
     def test_tables_in_git_are_the_ones_in_the_archives(self):
         by = {m[3]: m[0] for m in self.manifest}
         root = os.path.join(HERE, "docs", "wave-tables")
