@@ -1,6 +1,6 @@
 # every file of the release assets of tags sb-otel-2026-11: sha256, size in bytes, study (the asset
 # <tag>-data-<study>.tar.gz), path inside the asset. Written by tools/build-wave-data.py.
-a9f7b7945926c8f24892255fc43f5c26ee1d999b75815cb9ea6e0b053747b389  4714  otel-restart  otel-restart/README.md
+68f5562f09c5c1bb583a8cca0e8f1ab24e60068ab512dc41f02b265dd931caf1  4800  otel-restart  otel-restart/README.md
 de76feca582263b40b238b183234567861b814e20c3defe4b3b6b7bd2aeba69f  361  otel-restart  otel-restart/sb/rs-otel/collector/config.yaml
 f210a256341cd788e0ab2542322c52ab3f3e7274cd05bc78889d3d9d91bde48b  10608  otel-restart  otel-restart/sb/rs-otel/config_dump/off-A2.json.gz
 7f8ed719475bddb2eea47c326de9c1107833dcd598fa1471c7f94383fb3cfdee  181  otel-restart  otel-restart/sb/rs-otel/config_dump/off-A2.runtime.json

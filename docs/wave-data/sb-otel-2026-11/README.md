@@ -42,8 +42,7 @@ widened interval is the one the price list quotes: the mean of the per-round log
 -1.880, `log_pcts` in the same record) with a half-width of 1.96 x sqrt(SE^2 + 0.34^2) for the spread between
 sessions, converted to percent.
 
-The price list's published figure for this change is -2.88%. The two figures are not reconciled; the gap is
-open.
+The price list's published figure for this change is −2.88%, measured as a different comparison (the patched build against the official binary). The two figures are not reconciled; the gap is open.
 
 ## The archive
 
