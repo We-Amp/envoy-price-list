@@ -20,7 +20,7 @@ Assets of the releases of tags `sb-otel-2026-11`, `t15-2026-11`, `t2-2026-11`, `
 | `waves-2026-11d-data-http3-receive.tar.gz` | `waves-2026-11d` | 8 | 20.9 MB | 2093 | 152.0 MB | `744d5f19d6da95f385ee71ebbcb0446bdb58a849727ab67f163ff51670b577bf` |
 | `waves-2026-11c-data-mitigations.tar.gz` | `waves-2026-11c` | 5 | 15.8 MB | 2023 | 191.7 MB | `f6f965a7009f8fafc4de89314badbe75f48ca631a3f36f2c0d2951b9a61b2373` |
 | `waves-2026-11c-data-mitigations-cloud.tar.gz` | `waves-2026-11c` | 6 | 14.8 MB | 1879 | 182.4 MB | `00691c641568b37260d940ed1a62be42fc15dde5dddd2e436f4c8d4d1a234ab2` |
-| `sb-otel-2026-11-data-otel-restart.tar.gz` | `sb-otel-2026-11` | SB | 9.2 MB | 1087 | 100.3 MB | `c2c7f0ef3b1d1fd99b1a9d63d9f0f9064556720ada15a3668a8807c9108dfb57` |
+| `sb-otel-2026-11-data-otel-restart.tar.gz` | `sb-otel-2026-11` | SB | 9.2 MB | 1087 | 100.3 MB | `d7ff25d7694308ea4fe2426548f8ee2ac3622c4626d00bfca6408544ae76c63d` |
 | `waves-2026-11d-data-relay-syscalls.tar.gz` | `waves-2026-11d` | 7 | 14.7 MB | 1730 | 142.6 MB | `4a9db293966c3e777c8cbe37aff1eaf89a415e2ef54605bf379b4d1bc98588a0` |
 | `waves-2026-11d-data-second-hop.tar.gz` | `waves-2026-11d` | 7 | 25.8 MB | 1491 | 134.3 MB | `bba5a7dd888eb1a14ff1cb28f55d8fdeac1b3f925406ba362115666d9ebf8028` |
 | `waves-2026-11-data-statsd-batching.tar.gz` | `waves-2026-11` | 1 | 15.5 MB | 1010 | 107.5 MB | `16732dc00e06811e1a8aba41d443fdcf0d67e3393a4a65d89c5f1d5331f3822a` |

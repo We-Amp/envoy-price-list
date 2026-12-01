@@ -12,7 +12,8 @@ One run (`rs-otel`) in a measurement session on the bench box of the earlier wav
 two-socket x86-64 server, 2 x 20 cores, SMT on, bare metal, 2.3 GHz fixed, turbo off, default idle states).
 Envoy v1.40.2, our own build with the deferred-span patch, in every arm; 4 workers on CPUs 0-3 with their SMT
 siblings idle, `exact_balance` on (the price list's base config); Nighthawk as the client (16 x 32
-connections, open loop, `--prefetch-connections`, `--max-pending-requests 100`); the origin (`nginx:alpine`) and
+connections, open loop, `--prefetch-connections`, `--max-pending-requests 100`,
+`--experimental-h1-connection-reuse-strategy lru`); the origin (`nginx:alpine`) and
 an OpenTelemetry collector (pinned image) in Docker; everything over loopback. One shape: HTTP/1.1, 4 KB proxied
 responses at 5,200 requests per second.
 
@@ -37,7 +38,7 @@ count and the analysis were fixed before the first leg. The metric is the proxy'
 | `off-A2` (A/A) | `off` | +0.12% (widened [-0.58, +0.83]) | 48 rounds |
 
 No round was dropped. The point and the 95% interval are the run's own analysis
-(`otel-restart/sb/rs-otel/results.json`, `analysis.shapes.s.vs_base.on.cycles_total`, and `summary.md`). The
+(`otel-restart/sb/rs-otel/results.json`, `analysis.shapes.s.vs_base.on.cycles_total.paired`, and `summary.md`). The
 widened interval is the one the price list quotes: the mean of the per-round log ratios (`log_mean_pct`
 -1.880, `log_pcts` in the same record) with a half-width of 1.96 x sqrt(SE^2 + 0.34^2) for the spread between
 sessions, converted to percent.
@@ -48,7 +49,7 @@ The price list's published figure for this change is −2.88%, measured as a dif
 
 | Path | Contents |
 |---|---|
-| `otel-restart/sb/rs-otel/` | The run: `experiment.json` (the config as run, with the binary pins and validity limits), `legs.jsonl` (one record per leg), `results.json` and `summary.md` (the run's analysis), `status.json`, `log.txt`, the Envoy bootstrap of each arm (`envoy-bootstrap-<arm>.json`), the collector's config, and per leg `nighthawk/`, `perf/`, `stats/`, `config_dump/` (gzip), `logs/`, `ss/` and `origin/` |
+| `otel-restart/sb/rs-otel/` | The run: `experiment.json` (the config as run, with the binary pins and validity limits), `legs.jsonl` (one record per leg), `results.json` and `summary.md` (the run's analysis), `status.json`, `log.txt`, the Envoy bootstrap of each arm (`envoy-bootstrap-<arm>.json`), the collector's config, per leg `nighthawk/`, `perf/`, `logs/` and `ss/`, per arm `stats/` and `config_dump/` (gzip), and per run `origin/` |
 | `otel-restart/sb/smoke/smoke-rs-otel/` | The one-round smoke of the run before the session; nothing in it is scored |
 | `otel-restart/sb/state/sets-rs-otel.txt` | The validity setting released with the run (the client busy limit) |
 
