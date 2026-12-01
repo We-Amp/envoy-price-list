@@ -1,7 +1,8 @@
 # The wave studies: how to run them again
 
 Waves 1 to 8 of the price list, the code-layout work of waves 2, 5 and 6, the config settings session
-(T2) and the worker balance and rate ladder session (T15): what each study needs to be
+(T2), the worker balance and rate ladder session (T15) and the OpenTelemetry restart run of session SB:
+what each study needs to be
 reproduced, where its configs and scripts are, and the commands that render every table from our
 data. The studies:
 
@@ -28,6 +29,7 @@ data. The studies:
 | HTTP/3 receive path | 8 | two QUIC receive commits (stop guard, buffer reuse); server-side retransmission counts | [`examples/wave8w2`](../examples/wave8w2), [`examples/wave8tail`](../examples/wave8tail) | `http3-receive` (fourth release) |
 | Config settings | T2 | ten configuration settings in one pre-registered session: per-route `disabled: true` for ten filters and for a compressor, added response and request headers, router `dynamic_stats`, route `timeout: 0s` and `stat_prefix`, a `stats_matcher` inclusion list | not in this repository; the configs as run are in the records (`experiment.json`, `envoy-bootstrap-<arm>.json`), see [`docs/wave-data/t2-2026-11/README.md`](wave-data/t2-2026-11/README.md) | `config-settings-c1`, `config-settings-c2`, `config-settings-rows` (fifth release) |
 | Worker balance and rate ladder | T15 | how unevenly Envoy's four workers share lopsided traffic and what `exact_balance`, a shared listen socket and a per-connection request limit do about it (two shapes and a reconnect shape); a deferred tracing span and 20 response headers at three request rates | not in this repository; the configs as run are in the records (`experiment.json`, `envoy-bootstrap-<arm>.json`), see [`docs/wave-data/t15-2026-11/README.md`](wave-data/t15-2026-11/README.md) | `worker-balance-rates-d1`, `worker-balance-rates-d2`, `worker-balance-rates-rows` (sixth release) |
+| OpenTelemetry restart | SB | the OpenTelemetry tracer's deferred-span change in one restart-paired run (on, off and an A/A arm), the source of the dated note on the price list's OpenTelemetry row | not in this repository; the configs as run are in the records (`experiment.json`, `envoy-bootstrap-<arm>.json`), see [`docs/wave-data/sb-otel-2026-11/README.md`](wave-data/sb-otel-2026-11/README.md) | `otel-restart` (seventh release) |
 
 Each example directory has a README with the conditions of its runs (box, CPUs, binaries, shapes,
 rates, rounds, order). This page has what is common and the commands.
@@ -45,11 +47,12 @@ the example directories' `bins.json`.
 
 ## Get the data first
 
-The raw records (about 3.9 GB unpacked) are not in git. They are assets of six releases, one archive
+The raw records (about 4 GB unpacked) are not in git. They are assets of seven releases, one archive
 per study: tag `waves-2026-11` (waves 1 to 3 and the code-layout work), tag `waves-2026-11b` (wave 4,
 HTTP/3), tag `waves-2026-11c` (waves 5 and 6), tag `waves-2026-11d` (waves 7 and 8), tag `t2-2026-11`
-(the config settings session, three archives: its two windows and its rows) and tag `t15-2026-11` (the
-worker balance and rate ladder session, three archives in the same split):
+(the config settings session, three archives: its two windows and its rows), tag `t15-2026-11` (the
+worker balance and rate ladder session, three archives in the same split) and tag `sb-otel-2026-11` (the
+OpenTelemetry restart run of session SB, one archive):
 
 ```
 python3 tools/fetch-wave-data.py                      # every study
@@ -393,6 +396,15 @@ is rendered by a script here. Its runs' `summary.md` are the blind summaries wri
 (validity and drop counts, no comparison); the check of the next section does not cover them. The runs, arms,
 rows and what was changed in the records:
 [`docs/wave-data/t15-2026-11/README.md`](wave-data/t15-2026-11/README.md).
+
+### OpenTelemetry restart (SB)
+
+One restart-paired run (`otel-restart`) of measurement session SB: the deferred-span change on against off,
+with an A/A arm, 48 rounds. Only this run, its smoke and its validity setting are published; the session's
+other records are not. The run's own analysis (`results.json`, `summary.md`) holds the row, and its per-round
+values give the widened interval the price list quotes. The configs and scripts are not in this repository;
+the configs as run are in the run's `experiment.json` and `envoy-bootstrap-<arm>.json`. The run, the row and
+what was changed in the records: [`docs/wave-data/sb-otel-2026-11/README.md`](wave-data/sb-otel-2026-11/README.md).
 
 ### Per-run summaries
 
