@@ -1,10 +1,11 @@
 """The data of the wave studies (waves 1 to 8 and the code-layout work), of the config settings
-session (T2) and of the worker balance and rate ladder session (T15) as release assets: shared pieces
-of build-wave-data.py and fetch-wave-data.py. Six releases: waves-2026-11 (waves 1 to 3, code layout),
-waves-2026-11b (wave 4, HTTP/3), waves-2026-11c (waves 5 and 6), waves-2026-11d (waves 7 and 8),
-t2-2026-11 (the config settings session) and t15-2026-11 (the worker balance and rate ladder session).
+session (T2), of the worker balance and rate ladder session (T15) and of the OpenTelemetry restart run of
+session SB as release assets: shared pieces of build-wave-data.py and fetch-wave-data.py. Seven releases:
+waves-2026-11 (waves 1 to 3, code layout), waves-2026-11b (wave 4, HTTP/3), waves-2026-11c (waves 5 and
+6), waves-2026-11d (waves 7 and 8), t2-2026-11 (the config settings session), t15-2026-11 (the worker
+balance and rate ladder session) and sb-otel-2026-11 (the OpenTelemetry restart run).
 
-The raw records of these studies (about 3.9 GB unpacked) are not in git. They are published as one
+The raw records of these studies (about 4 GB unpacked) are not in git. They are published as one
 gzip-compressed tar archive per study on the release of the tag below, in the same form as the
 stats study's data (tools/stats_data.py, whose archive and list helpers are used here). Git keeps
 the manifest (every file of every archive with its size and SHA-256) and the checksums of the
@@ -24,6 +25,7 @@ TAG_C = "waves-2026-11c"        # the third release: waves 5 and 6 (mitigations,
 TAG_D = "waves-2026-11d"        # the fourth release: waves 7 and 8 (second hop, feature stack, patch experiments)
 TAG_E = "t2-2026-11"            # the fifth release: the config settings session (T2)
 TAG_F = "t15-2026-11"           # the sixth release: the worker balance and rate ladder session (T15)
+TAG_G = "sb-otel-2026-11"       # the seventh release: the OpenTelemetry restart run of session SB
 RELEASE_URL = "https://github.com/We-Amp/envoy-price-list/releases/download/%s/"
 BASE_URL = RELEASE_URL % TAG
 ASSET = TAG + "-data-%s.tar.gz"
@@ -50,7 +52,8 @@ TOP_FILES_OF = {TAG: TOP_FILES,
                         ("docs/wave-data/waves-2026-11d/WHAT-WAS-CHANGED.md", "{study}/WHAT-WAS-CHANGED.md")],
                 # one README for the release (with what was changed), in each of its studies' directories
                 TAG_E: [("docs/wave-data/t2-2026-11/README.md", "{study}/README.md")],
-                TAG_F: [("docs/wave-data/t15-2026-11/README.md", "{study}/README.md")]}
+                TAG_F: [("docs/wave-data/t15-2026-11/README.md", "{study}/README.md")],
+                TAG_G: [("docs/wave-data/sb-otel-2026-11/README.md", "{study}/README.md")]}
 # the machine label of the bench box that most studies ran on
 HOST_LABEL = "bench-x86_64"
 # the studies that ran elsewhere carry their own machine label
@@ -98,6 +101,8 @@ STUDIES = {
     "worker-balance-rates-d2": ("T15", "worker balance, window 2: two lopsided shapes and a reconnect shape", None),
     "worker-balance-rates-rows": ("T15", "worker balance and rate ladder: the rows, computed once over both windows",
                                   None),
+    # session SB: only its OpenTelemetry restart run (one archive); the configs as run are in the records
+    "otel-restart": ("SB", "the OpenTelemetry deferred-span change, one restart-paired run", None),
 }
 # the release each study's archive belongs to (default: the first one)
 TAG_OF = {"http3": TAG_B, "mitigations": TAG_C, "arm-vm-layout": TAG_C, "arm-metal-layout": TAG_C,
@@ -105,6 +110,7 @@ TAG_OF = {"http3": TAG_B, "mitigations": TAG_C, "arm-vm-layout": TAG_C, "arm-met
 TAG_OF.update((s, TAG_D) for s, v in STUDIES.items() if v[0] in ("7", "8"))
 TAG_OF.update((s, TAG_E) for s, v in STUDIES.items() if v[0] == "T2")
 TAG_OF.update((s, TAG_F) for s, v in STUDIES.items() if v[0] == "T15")
+TAG_OF.update((s, TAG_G) for s, v in STUDIES.items() if v[0] == "SB")
 
 
 def top_files(study):
