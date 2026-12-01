@@ -1,9 +1,10 @@
-"""The data of the wave studies (waves 1 to 8 and the code-layout work) and of the config settings
-session (T2) as release assets: shared pieces of build-wave-data.py and fetch-wave-data.py. Five
-releases: waves-2026-11 (waves 1 to 3, code layout), waves-2026-11b (wave 4, HTTP/3), waves-2026-11c
-(waves 5 and 6), waves-2026-11d (waves 7 and 8) and t2-2026-11 (the config settings session).
+"""The data of the wave studies (waves 1 to 8 and the code-layout work), of the config settings
+session (T2) and of the worker balance and rate ladder session (T15) as release assets: shared pieces
+of build-wave-data.py and fetch-wave-data.py. Six releases: waves-2026-11 (waves 1 to 3, code layout),
+waves-2026-11b (wave 4, HTTP/3), waves-2026-11c (waves 5 and 6), waves-2026-11d (waves 7 and 8),
+t2-2026-11 (the config settings session) and t15-2026-11 (the worker balance and rate ladder session).
 
-The raw records of these studies (about 3 GB unpacked) are not in git. They are published as one
+The raw records of these studies (about 3.9 GB unpacked) are not in git. They are published as one
 gzip-compressed tar archive per study on the release of the tag below, in the same form as the
 stats study's data (tools/stats_data.py, whose archive and list helpers are used here). Git keeps
 the manifest (every file of every archive with its size and SHA-256) and the checksums of the
@@ -22,6 +23,7 @@ TAG_B = "waves-2026-11b"        # the second release: wave 4 (HTTP/3)
 TAG_C = "waves-2026-11c"        # the third release: waves 5 and 6 (mitigations, arm64 code layout)
 TAG_D = "waves-2026-11d"        # the fourth release: waves 7 and 8 (second hop, feature stack, patch experiments)
 TAG_E = "t2-2026-11"            # the fifth release: the config settings session (T2)
+TAG_F = "t15-2026-11"           # the sixth release: the worker balance and rate ladder session (T15)
 RELEASE_URL = "https://github.com/We-Amp/envoy-price-list/releases/download/%s/"
 BASE_URL = RELEASE_URL % TAG
 ASSET = TAG + "-data-%s.tar.gz"
@@ -47,7 +49,8 @@ TOP_FILES_OF = {TAG: TOP_FILES,
                 TAG_D: [("docs/wave-data/waves-2026-11d/README.md", "{study}/README.md"),
                         ("docs/wave-data/waves-2026-11d/WHAT-WAS-CHANGED.md", "{study}/WHAT-WAS-CHANGED.md")],
                 # one README for the release (with what was changed), in each of its studies' directories
-                TAG_E: [("docs/wave-data/t2-2026-11/README.md", "{study}/README.md")]}
+                TAG_E: [("docs/wave-data/t2-2026-11/README.md", "{study}/README.md")],
+                TAG_F: [("docs/wave-data/t15-2026-11/README.md", "{study}/README.md")]}
 # the machine label of the bench box that most studies ran on
 HOST_LABEL = "bench-x86_64"
 # the studies that ran elsewhere carry their own machine label
@@ -90,12 +93,18 @@ STUDIES = {
     "config-settings-c1": ("T2", "ten config settings, window 1: runs 1 to 3", None),
     "config-settings-c2": ("T2", "ten config settings, window 2: runs 4 and 5", None),
     "config-settings-rows": ("T2", "ten config settings: the rows, computed once over both windows", None),
+    # the worker balance and rate ladder session, split the same way (two windows and the rows)
+    "worker-balance-rates-d1": ("T15", "rate ladder, window 1: the tracing and headers runs at three rates", None),
+    "worker-balance-rates-d2": ("T15", "worker balance, window 2: two lopsided shapes and a reconnect shape", None),
+    "worker-balance-rates-rows": ("T15", "worker balance and rate ladder: the rows, computed once over both windows",
+                                  None),
 }
 # the release each study's archive belongs to (default: the first one)
 TAG_OF = {"http3": TAG_B, "mitigations": TAG_C, "arm-vm-layout": TAG_C, "arm-metal-layout": TAG_C,
           "mitigations-cloud": TAG_C}
 TAG_OF.update((s, TAG_D) for s, v in STUDIES.items() if v[0] in ("7", "8"))
 TAG_OF.update((s, TAG_E) for s, v in STUDIES.items() if v[0] == "T2")
+TAG_OF.update((s, TAG_F) for s, v in STUDIES.items() if v[0] == "T15")
 
 
 def top_files(study):
