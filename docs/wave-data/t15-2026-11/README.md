@@ -136,8 +136,9 @@ and end of every chain. No binary is in the archives.
   settings records and config validation), 1,378 files, and the screen's record in window `d2` (1 file). The
   screen was a selection step only; the chain logs still name the run and its validity.
 - **The feasibility legs and the recycle check legs** of window `d1` (54 files each): one-worker and short
-  restart legs on the screen's shapes, run before the session to decide what could be measured. Their pass or
-  fail reports (`a9/feas.*`, `a9/recycle.*`) are in the archive and hold no measured figure.
+  restart legs on the screen's shapes, run before the session to decide what could be measured. Left out: their
+  measured legs; their pass/fail summaries (`a9/feas.*`, `a9/recycle.*`) and validated configs
+  (`validate/t15-feas/`, `validate/t15-a9-recycle/`) hold no figures and are kept.
 - **The gates files** of each chain (4 files, `gates-*.env`). The gate values are printed in the chain logs.
 - **Packed copies**: the copy of each window's directory taken after its first chain (`t15-pre`). Every file in
   it is in the window's later copy, which is the one published; only `state/own-sessions.txt` differs (the later

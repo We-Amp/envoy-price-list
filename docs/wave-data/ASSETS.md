@@ -27,11 +27,11 @@ Assets of the releases of tags `t15-2026-11`, `t2-2026-11`, `waves-2026-11`, `wa
 | `waves-2026-11-data-topdown.tar.gz` | `waves-2026-11` | 1 | 8.4 MB | 848 | 100.1 MB | `6a29af2f107f0c513912200cbe2ce60fbfa4efcd446cacc8017454e30d759199` |
 | `waves-2026-11d-data-tracing-tests-profile.tar.gz` | `waves-2026-11d` | 7 | 14.5 MB | 1422 | 179.7 MB | `58b254f8bb06c94a58ad07a810e27bd932b7e604da1f416ae290edfb93d93565` |
 | `waves-2026-11-data-upstream-protocols.tar.gz` | `waves-2026-11` | 3 | 9.0 MB | 931 | 78.8 MB | `4a585966ddd92d8bae559ab9e32e67d4c13ffee9892a79a72c45e36cb7675e7c` |
-| `t15-2026-11-data-worker-balance-rates-d1.tar.gz` | `t15-2026-11` | T15 | 27.0 MB | 2262 | 258.0 MB | `abdd494f330197cdd40de34656c270b8fa994e37e935c5a50e1055629db26b57` |
-| `t15-2026-11-data-worker-balance-rates-d2.tar.gz` | `t15-2026-11` | T15 | 42.4 MB | 2983 | 642.4 MB | `981c469459a92035ae425af879048d034cde75137394b182ae7017f456f6cc2e` |
-| `t15-2026-11-data-worker-balance-rates-rows.tar.gz` | `t15-2026-11` | T15 | 0.0 MB | 4 | 0.1 MB | `37d7422a6c41c55af31cb31798141dc877b0ed43685875c9e08529991b92426b` |
+| `t15-2026-11-data-worker-balance-rates-d1.tar.gz` | `t15-2026-11` | T15 | 27.0 MB | 4524 | 516.0 MB | `8249a6f04ea5ec3d15cd70a98bb0511ef1b086eaaef6e5320c154a99d350b5e7` |
+| `t15-2026-11-data-worker-balance-rates-d2.tar.gz` | `t15-2026-11` | T15 | 42.4 MB | 5966 | 1284.7 MB | `c11a28bf9875fea60e548b0570fd33aab6cd6d333d9a3317e0b1dec45035e016` |
+| `t15-2026-11-data-worker-balance-rates-rows.tar.gz` | `t15-2026-11` | T15 | 0.0 MB | 8 | 0.2 MB | `0aff97f5ccf6134355141b813db6faacc4ea8c2d169ec05f504ecb0cd0485a6b` |
 
-Together: 401 MB to download, 3909 MB unpacked, 37872 files (`README.md` is in every archive, `WHAT-WAS-CHANGED.md`
+Together: 401 MB to download, 4809 MB unpacked, 43121 files (`README.md` is in every archive, `WHAT-WAS-CHANGED.md`
 in those of the `waves-*` releases: at the top in those of `waves-2026-11`, in the study's directory in the later ones). The same checksums are in `data/wave-data.SHA256SUMS`;
 every file of every archive is in a manifest in `data/` (`wave-data.manifest`, and one per study of the later releases)
 with its size and sha256.

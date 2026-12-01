@@ -1,6 +1,6 @@
 # every file of the release assets of tags t15-2026-11: sha256, size in bytes, study (the asset
 # <tag>-data-<study>.tar.gz), path inside the asset. Written by tools/build-wave-data.py.
-8a7c0e35798ce51c32cfa0c7b4c988254936045de5b4eefdc238f4c150b9a7e8  14172  worker-balance-rates-d2  worker-balance-rates-d2/README.md
+d222d67e6892d14a9a884c64de12f6ac442835c77b0e960fde1dd88587638cde  14259  worker-balance-rates-d2  worker-balance-rates-d2/README.md
 2b86c619c072178b96b58ff272450941c7a853a4015a9b54e88eca33273b0475  10286  worker-balance-rates-d2  worker-balance-rates-d2/t15/a9-t15-pre/t15-t1c-churn-tiny/config_dump/exact-A2.json.gz
 e1c880bf4e81dffa692d0e60876e686e37ab8dad387cc4444ed128b4691833ea  34  worker-balance-rates-d2  worker-balance-rates-d2/t15/a9-t15-pre/t15-t1c-churn-tiny/config_dump/exact-A2.runtime.json
 e28272d566b3e31149329daedb82a5d278ecfc0b67a44868f1437c0e5a0c3f9d  10280  worker-balance-rates-d2  worker-balance-rates-d2/t15/a9-t15-pre/t15-t1c-churn-tiny/config_dump/exact.json.gz

@@ -1,6 +1,6 @@
 # every file of the release assets of tags t15-2026-11: sha256, size in bytes, study (the asset
 # <tag>-data-<study>.tar.gz), path inside the asset. Written by tools/build-wave-data.py.
-8a7c0e35798ce51c32cfa0c7b4c988254936045de5b4eefdc238f4c150b9a7e8  14172  worker-balance-rates-d1  worker-balance-rates-d1/README.md
+d222d67e6892d14a9a884c64de12f6ac442835c77b0e960fde1dd88587638cde  14259  worker-balance-rates-d1  worker-balance-rates-d1/README.md
 54fe71e640c50524ca7146555c97aa855366e6021c811a3ec514fa828a745319  10835  worker-balance-rates-d1  worker-balance-rates-d1/t15/a9-t15-pre/t15-t5h-hi7808-tiny/config_dump/h20.json.gz
 e1c880bf4e81dffa692d0e60876e686e37ab8dad387cc4444ed128b4691833ea  34  worker-balance-rates-d1  worker-balance-rates-d1/t15/a9-t15-pre/t15-t5h-hi7808-tiny/config_dump/h20.runtime.json
 4e0af69497578c783d16bd19d7710055d5f9fa96127581441acbf5453cbf5102  10285  worker-balance-rates-d1  worker-balance-rates-d1/t15/a9-t15-pre/t15-t5h-hi7808-tiny/config_dump/off-A2.json.gz
