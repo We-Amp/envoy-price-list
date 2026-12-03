@@ -31,9 +31,9 @@ Assets of the releases of tags `sb-otel-2026-11`, `t15-2026-11`, `t2-2026-11`, `
 | `t15-2026-11-data-worker-balance-rates-d1.tar.gz` | `t15-2026-11` | T15 | 27.0 MB | 2262 | 258.0 MB | `8249a6f04ea5ec3d15cd70a98bb0511ef1b086eaaef6e5320c154a99d350b5e7` |
 | `t15-2026-11-data-worker-balance-rates-d2.tar.gz` | `t15-2026-11` | T15 | 42.4 MB | 2983 | 642.4 MB | `c11a28bf9875fea60e548b0570fd33aab6cd6d333d9a3317e0b1dec45035e016` |
 | `t15-2026-11-data-worker-balance-rates-rows.tar.gz` | `t15-2026-11` | T15 | 0.0 MB | 4 | 0.1 MB | `0aff97f5ccf6134355141b813db6faacc4ea8c2d169ec05f504ecb0cd0485a6b` |
-| `t7-2026-12-data-worker-count-limit-1p5cpu.tar.gz` | `t7-2026-12` | T7-F15b | 14.8 MB | 1176 | 130.3 MB | `e729f5f2f8c9abc9851d328ee74ee58ac422ce249889ee4ae4eaa49ed2854b89` |
-| `t7-2026-12-data-worker-count-limit-2cpu.tar.gz` | `t7-2026-12` | T7 | 58.9 MB | 4174 | 523.3 MB | `6a839f87a7b65768655a13e5ffb1236b96ac2599b04bdad11017b0f7499d951f` |
-| `t7-2026-12-data-worker-count-limit-rows.tar.gz` | `t7-2026-12` | T7 | 0.1 MB | 7 | 0.2 MB | `cda915f3f7272771628036ee4bed964376192351a2ee3fb535dfb3973ff5e8b9` |
+| `t7-2026-12-data-worker-count-limit-1p5cpu.tar.gz` | `t7-2026-12` | T7-F15b | 14.8 MB | 1176 | 130.3 MB | `59708faecd53f0fffd32bf0da7fe9ab419fa7f00550c184852a3f45567b7f8a6` |
+| `t7-2026-12-data-worker-count-limit-2cpu.tar.gz` | `t7-2026-12` | T7 | 58.9 MB | 4174 | 523.3 MB | `19b9a0ab5418f069646f053b938fa1fdca89bc9adf61e580a71257150b5ccaf8` |
+| `t7-2026-12-data-worker-count-limit-rows.tar.gz` | `t7-2026-12` | T7 | 0.1 MB | 7 | 0.2 MB | `2e3507bc44ab992ec8c09203dfda5fbe69f0cee4bfa3332ff5f49f59f6fc420d` |
 
 Together: 484 MB to download, 4663 MB unpacked, 44316 files (`README.md` is in every archive, `WHAT-WAS-CHANGED.md`
 in those of the `waves-*` releases: at the top in those of `waves-2026-11`, in the study's directory in the later ones). The same checksums are in `data/wave-data.SHA256SUMS`;

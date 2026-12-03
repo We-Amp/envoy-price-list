@@ -8,7 +8,7 @@ https://github.com/We-Amp/envoy-price-list: three archives, one per session and 
 archives holds their sha256. This file is in each archive's directory.
 
 The two sessions are separate experiments, each with its own plan, freeze, window and rows computed once. Their
-rows are not pooled and are not compared with each other.
+rows stay separate, and this release sets no figure of one session against the other.
 
 ## What the sessions measured
 
@@ -139,8 +139,8 @@ then measured in the separate session T7-F15b below.
 ## The rows: T7-F15b, 1.5-CPU limit
 
 The rows as computed once (`worker-count-limit-rows/t7-f15b/t7-rows.txt` and `.json`). T7-F15b is its own session;
-its two rows are tested at fixed multipliers fixed before the session (x21 for CPU time, x23 for cycles), not in a
-family of their own and not inside T7's families. One session, at 2,080 req/s.
+each of its two rows is tested at a multiplier set before the session (x21 for CPU time, x23 for cycles); the two
+rows form no family of their own and sit outside T7's families. One session, at 2,080 req/s.
 
 | Row | Measure | Comparison | Point (lp) | Quoted (lp) | In percent | Adjusted p | Reading |
 |---|---|---|---|---|---|---|---|
@@ -217,8 +217,8 @@ same before and after.
 - **The owner name in the tar headers** of each `sealed-stats.tar.gz` is written `user` (8 archives); the members
   (names, bytes, order, modes and times) are unchanged, and the gzip header carries no time or name.
 - **The directory listings of the bench box** in `state/start-state.json` (`home` and `epl`, one file per window)
-  keep only the entries of these sessions; the other entries, those of other studies on the same box, are counted
-  and not named: "(and N entries of other studies, not listed)".
+  keep only the entries of these sessions; the other entries, those of other studies on the same box, appear
+  only as a count: "(and N entries of other studies, not listed)".
 - **The rows files** give the path of the lock file inside the archives.
 
 Hashes recorded in the runs (`config_sha256`, `bootstrap_sha256`, the freeze files, the seals) were computed on

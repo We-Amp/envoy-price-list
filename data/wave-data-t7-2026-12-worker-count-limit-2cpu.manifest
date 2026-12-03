@@ -1,6 +1,6 @@
 # every file of the release assets of tags t7-2026-12: sha256, size in bytes, study (the asset
 # <tag>-data-<study>.tar.gz), path inside the asset. Written by tools/build-wave-data.py.
-f26c787b7091111870feed90387723ac29c0ef406e38b44bffbed0372840b6a5  19488  worker-count-limit-2cpu  worker-count-limit-2cpu/README.md
+db31350e6f9d84ab990f7830686a07d1504cbb1c866ccd503c66d71d38d7899e  19526  worker-count-limit-2cpu  worker-count-limit-2cpu/README.md
 99e158e184720a29e172c23fb355a4b536a0f18a674f396a5c3d883d80995663  10281  worker-count-limit-2cpu  worker-count-limit-2cpu/t7/a9-t7-pre/t7-c-tiny/config_dump/W2-A2.json.gz
 e1c880bf4e81dffa692d0e60876e686e37ab8dad387cc4444ed128b4691833ea  34  worker-count-limit-2cpu  worker-count-limit-2cpu/t7/a9-t7-pre/t7-c-tiny/config_dump/W2-A2.runtime.json
 c9a7ecd8af13e006959132252784140a4b711f5de44d480119bc061d88ad5192  10275  worker-count-limit-2cpu  worker-count-limit-2cpu/t7/a9-t7-pre/t7-c-tiny/config_dump/W2.json.gz
