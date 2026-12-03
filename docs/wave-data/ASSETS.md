@@ -1,6 +1,6 @@
 # Wave studies data: the release assets
 
-Assets of the releases of tags `sb-otel-2026-11`, `t15-2026-11`, `t2-2026-11`, `waves-2026-11`, `waves-2026-11b`, `waves-2026-11c`, `waves-2026-11d` (`https://github.com/We-Amp/envoy-price-list/releases/download/<tag>/<asset>`), written by
+Assets of the releases of tags `sb-otel-2026-11`, `t15-2026-11`, `t2-2026-11`, `t7-2026-12`, `waves-2026-11`, `waves-2026-11b`, `waves-2026-11c`, `waves-2026-11d` (`https://github.com/We-Amp/envoy-price-list/releases/download/<tag>/<asset>`), written by
 `tools/build-wave-data.py`. `python3 tools/fetch-wave-data.py` downloads, checks and unpacks them.
 
 | Asset | Release | Wave | Size | Files | Unpacked | sha256 |
@@ -31,8 +31,11 @@ Assets of the releases of tags `sb-otel-2026-11`, `t15-2026-11`, `t2-2026-11`, `
 | `t15-2026-11-data-worker-balance-rates-d1.tar.gz` | `t15-2026-11` | T15 | 27.0 MB | 2262 | 258.0 MB | `8249a6f04ea5ec3d15cd70a98bb0511ef1b086eaaef6e5320c154a99d350b5e7` |
 | `t15-2026-11-data-worker-balance-rates-d2.tar.gz` | `t15-2026-11` | T15 | 42.4 MB | 2983 | 642.4 MB | `c11a28bf9875fea60e548b0570fd33aab6cd6d333d9a3317e0b1dec45035e016` |
 | `t15-2026-11-data-worker-balance-rates-rows.tar.gz` | `t15-2026-11` | T15 | 0.0 MB | 4 | 0.1 MB | `0aff97f5ccf6134355141b813db6faacc4ea8c2d169ec05f504ecb0cd0485a6b` |
+| `t7-2026-12-data-worker-count-limit-1p5cpu.tar.gz` | `t7-2026-12` | T7-F15b | 14.8 MB | 1176 | 130.3 MB | `e729f5f2f8c9abc9851d328ee74ee58ac422ce249889ee4ae4eaa49ed2854b89` |
+| `t7-2026-12-data-worker-count-limit-2cpu.tar.gz` | `t7-2026-12` | T7 | 58.9 MB | 4174 | 523.3 MB | `6a839f87a7b65768655a13e5ffb1236b96ac2599b04bdad11017b0f7499d951f` |
+| `t7-2026-12-data-worker-count-limit-rows.tar.gz` | `t7-2026-12` | T7 | 0.1 MB | 7 | 0.2 MB | `cda915f3f7272771628036ee4bed964376192351a2ee3fb535dfb3973ff5e8b9` |
 
-Together: 410 MB to download, 4009 MB unpacked, 38959 files (`README.md` is in every archive, `WHAT-WAS-CHANGED.md`
+Together: 484 MB to download, 4663 MB unpacked, 44316 files (`README.md` is in every archive, `WHAT-WAS-CHANGED.md`
 in those of the `waves-*` releases: at the top in those of `waves-2026-11`, in the study's directory in the later ones). The same checksums are in `data/wave-data.SHA256SUMS`;
 every file of every archive is in a manifest in `data/` (`wave-data.manifest`, and one per study of the later releases)
 with its size and sha256.

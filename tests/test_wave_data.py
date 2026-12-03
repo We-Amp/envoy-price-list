@@ -281,6 +281,13 @@ class RepositoryListsTest(unittest.TestCase):
         self.assertEqual(wd.top_files("otel-restart"), [("docs/wave-data/sb-otel-2026-11/README.md",
                                                          "otel-restart/README.md")])
 
+    def test_the_seventh_release_is_unchanged_by_the_eighth(self):
+        want = {"sb-otel-2026-11-data-otel-restart.tar.gz": "d7ff25d7694308ea4fe2426548f8ee2ac3622c4626d00bfca6408544ae76c63d"}
+        self.assertEqual({k: self.sums.get(k) for k in want}, want)
+        for study in ("worker-count-limit-2cpu", "worker-count-limit-1p5cpu", "worker-count-limit-rows"):
+            self.assertEqual(wd.asset(study), "t7-2026-12-data-%s.tar.gz" % study)
+            self.assertEqual(wd.top_files(study), [("docs/wave-data/t7-2026-12/README.md", study + "/README.md")])
+
     def test_tables_in_git_are_the_ones_in_the_archives(self):
         by = {m[3]: m[0] for m in self.manifest}
         root = os.path.join(HERE, "docs", "wave-tables")
