@@ -410,14 +410,15 @@ what was changed in the records: [`docs/wave-data/sb-otel-2026-11/README.md`](wa
 
 ### Worker count under a CPU limit (T7, T7-F15b)
 
-Two pre-registered sessions, each in its own window with its own rows computed once. T7 (`worker-count-limit-2cpu`):
-run `t7-c`, 2, 4 and 8 workers under a 2-CPU container limit and 2 and 8 workers with no limit, at 2,080, 5,824,
-6,656 and 7,072 req/s, 30 rounds. The separate session T7-F15b (`worker-count-limit-1p5cpu`): run `t7-f15`, 1
-and 2 workers under a 1.5-CPU limit, 30 rounds. The two are not pooled or compared. The configs and scripts are
-not in this repository; the configs as run are in each run's `experiment.json`, `envoy-bootstrap.json` and the
-window's `validate/`, and the per-leg metrics the rows are computed from in `sealed-metrics.jsonl.gz`.
-The rows archive (`worker-count-limit-rows`) holds each session's `t7-rows.txt` and `t7-rows.json` as computed; no table of these
-sessions is rendered by a script here. The sessions, the rows and what was changed in the records:
+Two sessions, each in its own window with its own rows computed once. T7 (`worker-count-limit-2cpu`), one
+pre-registered session: run `t7-c`, 2, 4 and 8 workers under a 2-CPU container limit and 2 and 8 workers with no
+limit, at 2,080, 5,824, 6,656 and 7,072 req/s, 30 rounds. The separate session T7-F15b
+(`worker-count-limit-1p5cpu`), with its own plan: run `t7-f15`, 1 and 2 workers under a 1.5-CPU limit, 30 rounds.
+Each session's rows stay separate. The configs and scripts are not in this repository; the configs as run are in
+each run's `experiment.json`, `envoy-bootstrap.json` and the window's `validate/`, and the per-leg metrics the rows
+are computed from in `sealed-metrics.jsonl.gz`. The rows archive (`worker-count-limit-rows`) holds each session's
+`t7-rows.txt` and `t7-rows.json` as computed; no table of these sessions is rendered by a script here. The
+sessions, the rows and what was changed in the records:
 [`docs/wave-data/t7-2026-12/README.md`](wave-data/t7-2026-12/README.md).
 
 ### Per-run summaries

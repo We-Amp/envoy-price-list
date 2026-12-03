@@ -1,8 +1,8 @@
 # Worker count under a container CPU limit (T7, T7-F15b): the raw records
 
-The raw records of two pre-registered sessions that measured what Envoy's worker count costs in CPU per request
-when Envoy runs under a container CPU limit: **T7**, under a 2-CPU limit at four request rates, and **T7-F15b**, a
-separate session under a 1.5-CPU limit. Assets of the release of tag `t7-2026-12` of
+The raw records of two sessions that measured what Envoy's worker count costs in CPU per request when Envoy runs
+under a container CPU limit: **T7**, one pre-registered session under a 2-CPU limit at four request rates, and
+**T7-F15b**, a separate session under a 1.5-CPU limit with its own plan and its rows computed once. Assets of the release of tag `t7-2026-12` of
 https://github.com/We-Amp/envoy-price-list: three archives, one per session and one for the rows of both
 (`t7-2026-12-data-worker-count-limit-2cpu.tar.gz`, `-1p5cpu.tar.gz`, `-rows.tar.gz`). `SHA256SUMS` beside the
 archives holds their sha256. This file is in each archive's directory.
