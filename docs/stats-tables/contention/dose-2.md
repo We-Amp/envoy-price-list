@@ -1,5 +1,7 @@
 # Run R1 (dose), SHORT RUN of 6 rounds: shared against worker-exclusive counters (bench-host)
 
+**Erratum (2026-12-03).** The row "A (second dose)" (K = 64) in the cells table prints "5" valid rounds; its estimate, +0.53 [-0.03, +1.08], uses all 6 valid rounds of that pair. The A/A columns on that row are cell A's K = 128 A/A (`own-128-A2` against `own-128`); there is no A/A at K = 64 in cell A. The "Linearity" line below uses the 5 rounds the K = 64 pair shares with the K = 128 pair: +0.71% [+0.33, +1.09], 69.4 cycles per update. Both readings are recomputed from the raw legs; neither is a finding, because the cell's A/A failed the 1% gate. The legs and `results.json` are correct; only this rendered table has the error.
+
 Legs 106, invalid 8, complete rounds 6. In each cell: own (the reference: one set of K counters per downstream connection), shared (the same K counters as one object each, written by every worker) and a second copy of own (A/A), at the cell's own K: cell A K = 128, cell B K = 128, cell D K = 64. rho = mean per-round 100 x ln(shared / own) of worker-only cycles per request.
 
 ## Cells (descriptive)
