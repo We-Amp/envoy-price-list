@@ -244,9 +244,49 @@ class RepositoryListsTest(unittest.TestCase):
         root = os.path.join(HERE, "docs", "stats-tables")
         files = sd.tree_files(root)
         self.assertGreater(len(files), 20)
+        errata = sd.read_errata()
         for rel in files:
-            self.assertEqual(sd.sha256_file(os.path.join(root, rel)), by.get(rel), rel)
+            self.assertIn(rel, by, rel)
+            self.assertIsNone(sd.table_problem(os.path.join(root, rel), rel, by[rel], errata), rel)
             self.assertLessEqual(os.path.getsize(os.path.join(root, rel)), 200 * 1024, rel)
+        for rel in errata:  # every registered erratum is a table in git and in the manifest
+            self.assertIn(rel, files)
+            self.assertIn(rel, by)
+
+    def test_errata_registry_accepts_the_registered_erratum_only(self):
+        by = {m[3]: m[0] for m in self.manifest}
+        root = os.path.join(HERE, "docs", "stats-tables")
+        errata = sd.read_errata()
+        rel = "contention/dose-2.md"
+        path = os.path.join(root, rel)
+        with open(path, "rb") as f:
+            data = f.read()
+        self.assertIsNone(sd.table_problem(path, rel, by[rel], errata))
+        self.assertEqual(sd.hashlib.sha256(sd.strip_erratum(data)).hexdigest(), by[rel])
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp)
+        drift = os.path.join(tmp, "dose-2.md")
+        cases = {
+            "other drift beside the erratum": data.replace(b"Legs 106", b"Legs 107"),
+            "the erratum text edited": data.replace(b"Erratum (2026-12-03).", b"Erratum (2026-12-04)."),
+            "the erratum removed": sd.strip_erratum(data),
+        }
+        for why, body in cases.items():
+            with open(drift, "wb") as f:
+                f.write(body)
+            if why == "the erratum removed":
+                self.assertIsNone(sd.table_problem(drift, rel, by[rel], errata), why)  # the archive bytes
+                continue
+            self.assertIsNotNone(sd.table_problem(drift, rel, by[rel], errata), why)
+        # an unregistered file that drifts fails; a registry entry for other archive bytes fails
+        other = sorted(r for r in sd.tree_files(root) if r != rel and r not in errata)[0]
+        with open(os.path.join(root, other), "rb") as f:
+            body = f.read()
+        with open(drift, "wb") as f:
+            f.write(body + b"\nchanged\n")
+        self.assertIsNotNone(sd.table_problem(drift, other, by[other], errata))
+        wrong = {rel: dict(errata[rel], archive_sha256="0" * 64)}
+        self.assertIsNotNone(sd.table_problem(path, rel, by[rel], wrong))
 
     def test_the_labels_file_is_the_study_table(self):
         want = sorted("%s=%s" % ((st + "/" + sub).rstrip("/"), lab) for st, subs in sd.STUDIES.items() for sub, lab in subs)
