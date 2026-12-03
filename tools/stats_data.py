@@ -9,6 +9,7 @@ small rendered tables (docs/stats-tables/).
 import gzip
 import hashlib
 import io
+import json
 import os
 import tarfile
 
@@ -19,6 +20,9 @@ ASSET = TAG + "-data-%s.tar.gz"
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(REPO, "data", "stats-data.manifest")
 SUMS = os.path.join(REPO, "data", "stats-data.SHA256SUMS")
+# rendered tables in docs/stats-tables/ that carry a dated erratum on top of the bytes in the archive
+ERRATA = os.path.join(REPO, "data", "stats-errata.json")
+ERRATUM_START = b"**Erratum ("
 DEST = os.path.join(REPO, "data", "stats")
 # files of the repository that go into every archive, at its top level
 TOP_FILES = [("docs/stats-data/README.md", "README.md"),
@@ -100,3 +104,41 @@ def read_sums(path=SUMS):
                 h, name = ln.split()
                 out[name] = h
     return out
+
+
+def read_errata(path=ERRATA):
+    """{path inside the archive: entry} from the errata registry (path, archive_sha256, docs_sha256, note)."""
+    with open(path) as f:
+        entries = json.load(f)
+    return {e["path"]: e for e in entries}
+
+
+def strip_erratum(data):
+    """The bytes without their one erratum block (a line starting with ERRATUM_START and the blank line after
+    it), or None when there is not exactly one such block."""
+    lines = data.split(b"\n")
+    at = [i for i, ln in enumerate(lines) if ln.startswith(ERRATUM_START)]
+    if len(at) != 1 or at[0] + 1 >= len(lines) or lines[at[0] + 1] != b"":
+        return None
+    i = at[0]
+    return b"\n".join(lines[:i] + lines[i + 2:])
+
+
+def table_problem(path, rel, archive_sha256, errata):
+    """None when the docs table at `path` is the archive's `rel` (sha256 `archive_sha256`), or that file plus
+    the erratum registered for it; otherwise the reason."""
+    got = sha256_file(path)
+    if got == archive_sha256:
+        return None
+    e = errata.get(rel)
+    if e is None:
+        return "differs from the archive and has no registered erratum"
+    if e["archive_sha256"] != archive_sha256:
+        return "erratum registered against other archive bytes"
+    if got != e["docs_sha256"]:
+        return "differs from the registered erratum"
+    with open(path, "rb") as f:
+        base = strip_erratum(f.read())
+    if base is None or hashlib.sha256(base).hexdigest() != archive_sha256:
+        return "removing the erratum block does not give the archive bytes"
+    return None

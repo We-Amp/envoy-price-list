@@ -1,4 +1,4 @@
-# sha256 of the release assets of tags sb-otel-2026-11, t15-2026-11, t2-2026-11, waves-2026-11, waves-2026-11b, waves-2026-11c, waves-2026-11d (tools/build-wave-data.py)
+# sha256 of the release assets of tags sb-otel-2026-11, t15-2026-11, t2-2026-11, t7-2026-12, waves-2026-11, waves-2026-11b, waves-2026-11c, waves-2026-11d (tools/build-wave-data.py)
 2b908558f090f8b651f428f59102600794714ef31c63ba87e5779f41e7d2731a  waves-2026-11c-data-arm-metal-layout.tar.gz
 e483e80a86e44f19ca1f8ad5b370676c55a92816cabfd3dc5bd8086a9625042a  waves-2026-11c-data-arm-vm-layout.tar.gz
 51645ff7d74fb89facd5faf4a9f9c3eb976b6e950b092d33987ff07e2f7ec9ec  waves-2026-11d-data-bodies-streams.tar.gz
@@ -25,3 +25,6 @@ bba5a7dd888eb1a14ff1cb28f55d8fdeac1b3f925406ba362115666d9ebf8028  waves-2026-11d
 8249a6f04ea5ec3d15cd70a98bb0511ef1b086eaaef6e5320c154a99d350b5e7  t15-2026-11-data-worker-balance-rates-d1.tar.gz
 c11a28bf9875fea60e548b0570fd33aab6cd6d333d9a3317e0b1dec45035e016  t15-2026-11-data-worker-balance-rates-d2.tar.gz
 0aff97f5ccf6134355141b813db6faacc4ea8c2d169ec05f504ecb0cd0485a6b  t15-2026-11-data-worker-balance-rates-rows.tar.gz
+683c34eba05fee39d17d11a079a954925372e37cbeb216c3908386cbda5c71a3  t7-2026-12-data-worker-count-limit-1p5cpu.tar.gz
+93a1161628a2c29f368dae219eaa9e91444b1629c06e280545665e664b079853  t7-2026-12-data-worker-count-limit-2cpu.tar.gz
+8ef09e7f1d10a035b59904bbd8ff59265b3160a48792137ad1086fbc81501879  t7-2026-12-data-worker-count-limit-rows.tar.gz

@@ -1,0 +1,9 @@
+# every file of the release assets of tags t7-2026-12: sha256, size in bytes, study (the asset
+# <tag>-data-<study>.tar.gz), path inside the asset. Written by tools/build-wave-data.py.
+a30ed8eedd45f0cd56b3878812b5902fd5adb03c71e2ca5d4f3046be50635d45  19583  worker-count-limit-rows  worker-count-limit-rows/README.md
+9c952e8ca68d778ee197c7debd2ba18da32fe59b1d6e9066e3ee632c5dd05b9d  35  worker-count-limit-rows  worker-count-limit-rows/t7-f15b/t7-f15b-rows.computed
+171ed7b9c39b1b6ebfab4a3140c84620506690246fe3292526c5aeb202623f2d  26537  worker-count-limit-rows  worker-count-limit-rows/t7-f15b/t7-rows.json
+f3a5a7716b27c8e6a318fded557a59383af6db1ec7d8e1cc63383b3a64da225e  1889  worker-count-limit-rows  worker-count-limit-rows/t7-f15b/t7-rows.txt
+e901438bdb90fe274184d7285258cd4c1f559c4991f0e52b3f82a21df59c381a  35  worker-count-limit-rows  worker-count-limit-rows/t7/t7-rows.computed
+3f6f16f8a800fb01e831f8dfaa4b62240de249504508c0d8f007c6cf42c51bdd  185711  worker-count-limit-rows  worker-count-limit-rows/t7/t7-rows.json
+48b61f08e6e6493e056097be4d8584519725a9c63cf12030da2d02cd64645d4d  11576  worker-count-limit-rows  worker-count-limit-rows/t7/t7-rows.txt
